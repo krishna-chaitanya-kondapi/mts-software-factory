@@ -11,7 +11,7 @@ Apply the [Reviewability Engineering discipline](../../strategy/reviewability-en
 | Level | Purpose | Status |
 |---|---|---|
 | [1 — Conceptual Foundation](level-1-conceptual-foundation/README.md) | Establish minimum viable intent, architecture and operating contracts | Draft views available |
-| [2 — Logical detail and structured contracts](level-2-logical-detail-and-structured-contracts/README.md) | Resolve semantics, logical flows and structured contracts where needed | Deferred |
+| [2 — Logical detail and structured contracts](level-2-logical-detail-and-structured-contracts/README.md) | Resolve semantics, logical flows and structured contracts where needed | Pilot draft for review |
 | [3 — Implementation review](level-3-implementation-review/README.md) | Review implementation components and executable controls for selected slices | Deferred |
 | [4 — Technical detail](level-4-technical-detail/README.md) | Inspect technical internals and physical representations when justified | Deferred |
 
@@ -32,6 +32,10 @@ For executable schemas, code, tests, run logs and release evidence, link to thei
 ## Cross-cutting overlays
 
 Q1 quality, T1 technology, B1 cost, A1 authority (canonical Responsibility R1) and S1 security are Level 1 architecture views, progressively elaborated only where a slice needs them. Keep the four-document model; link constraints to execution, bounded recovery, evidence and DoD. See [architecture](level-1-conceptual-foundation/02-architecture.md#q1--quality-attribute-matrix).
+
+## First adoption increment — proposed review
+
+[Grade 1 Math Weekly Practice](level-2-logical-detail-and-structured-contracts/weekly-practice/README.md) is the first vertical slice. L1 defines conceptual roles (intent, goals, outcomes, principles, governance, requirements, quality criteria, assessment and completion); L2 selects canonical entities and draft contracts. Review depth is independent of governance scope and execution phase. This is documentation only, not production execution or strategy ratification.
 
 ## Incremental exit rule
 

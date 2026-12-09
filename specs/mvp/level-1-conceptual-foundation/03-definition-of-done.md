@@ -1,7 +1,7 @@
 # V1 — Definition of Done Matrix
 
 [Previous: 02-architecture](02-architecture.md) · [Level 1 index](README.md) · [Next: 04-factory](04-factory.md) · 3 of 4
-**ID:** RVC-V1-MTS · **State:** To-be review contract · **Status:** Approved conceptual review view · **Revision:** 1 · **Discipline:** Reviewability Engineering 1.1.0 · **Owner:** product/quality owner (roles)
+**ID:** RVC-V1-MTS · **State:** To-be review contract · **Status:** Proposed revision; previous approval retained for baseline only · **Revision:** 2 · **Discipline:** Reviewability Engineering 1.1.0 · **Owner:** product/quality owner (roles)
 
 Completion is evidence against the approved scope, not confidence in generated content. The actual run uses a revision-bound completion contract (FCC) selecting applicable criteria, thresholds, rubrics, regression scope, budgets, evidence and human gates.
 
@@ -10,6 +10,27 @@ Completion is evidence against the approved scope, not confidence in generated c
 **Definition of Done = applicable requirements + verification layers + criteria and rubrics + completion and acceptance rules.** Establish the contract before execution; independent evidence measures the actual state against it. Repair only within the authorized scope and budget, otherwise block/escalate.
 
 ![Definition of Done map](diagrams/03-definition-of-done/factory-mts-V1-definition-of-done-map-to-be.svg)
+
+## Quality specification and assessment primitives
+
+| Concept | Role | Weekly Practice example |
+|---|---|---|
+| Requirement (REQ) | Required capability/property | Independent subject review |
+| Acceptance criterion (AC) | Observable condition for acceptance | Every applicable item reviewed |
+| Verification criterion (VC) | Condition/method/evidence establishing conformance | Inspect revision-bound independent review coverage |
+| Validation criterion | Standard for fitness for intended use | Practice develops intended skills |
+| Evaluation criterion / rubric | Quality dimension / structured grading standard | Difficulty and clarity / anchored levels |
+| Invariant | Condition preserved within scope | Released items have required independent review |
+| Testing | Investigate behavior using cases/assertions | Recompute answers |
+| Verification | Establish conformance | Compare independent results with key |
+| Validation | Establish fitness for use | Educator review and learner transfer evidence |
+| Evals | Systematic assessment using cases/graders | Score instructional suitability across examples |
+| Evidence | Inspectable revision-bound results | Review report |
+| DoD / FCC | Completion standard / pinned applicable contract | Mandatory checks and gates satisfied |
+
+Criteria define what is assessed; cases specify scenarios; validators and graders implement assessment. Tests/evals may support verification or validation; scores cannot override mandatory failures. ACs can support both. Outcome validation can continue after release.
+
+Trace: [intent/outcome](../../../product.md#product-outcomes) → capability → [REQ/AC/VC](../../../requirement-verification-mapping.md#requirement-and-acceptance-catalog) → test/eval/review → evidence → FCC assessment/decision. [Pilot correlation](../level-2-logical-detail-and-structured-contracts/weekly-practice/01-governance-and-quality.md) illustrates many-to-many links.
 
 ## Seven verification layers
 

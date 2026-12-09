@@ -1,13 +1,21 @@
 # P1 — Product Intent Canvas
 
 [MVP overview](../README.md) · [Level 1 index](README.md) · [Next: 02-architecture](02-architecture.md) · 1 of 4
-**ID:** RVC-P1-MTS · **Canonical perspective:** P1 · **Scope:** Factory / MTS product · **State:** To-Be · **Status:** Approved review view · **Revision:** 1 · **Discipline:** Reviewability Engineering 1.0.0 · **Owner:** MTS product owner
+**ID:** RVC-P1-MTS · **Canonical perspective:** P1 · **Scope:** Factory / MTS product · **State:** To-Be · **Status:** Proposed revision; previous approval retained for baseline only · **Revision:** 2 · **Discipline:** Reviewability Engineering 1.0.0 · **Owner:** MTS product owner
 
 ## Product intent
 
 **MTS Learning, Practice & Assessment** helps educators turn approved learning goals into trustworthy Math and ELA educational materials, supporting effective learning, practice, revision and assessment.
 
 The product's objective is educational value. The Software Factory enables efficient creation, verification, delivery and continuous improvement. Product workflows and the factory that builds and improves them are distinct.
+
+## Goals, principles and requirements
+
+Intent explains purpose; goals specify desired achievements; intended outcomes describe expected results; principles guide decisions. Proposed goals include conceptual understanding, independent application, retention, progressive instruction and educator productivity. Distinguish educational (learner change), product/user (educator value), and operational (production integrity) outcomes. Existing OUT IDs remain unchanged. See [canonical product goals and principles](../../../product.md#product-goals-and-principles--proposed-extension).
+
+Functional requirements specify required capabilities/behavior; non-functional requirements specify required quality properties or constraints. Goals and outcomes motivate capabilities and requirements; actual outcomes require observation, not merely artifact verification. See [requirement catalog](../../../requirement-verification-mapping.md#requirement-and-acceptance-catalog), [architecture](02-architecture.md) and [quality specification](03-definition-of-done.md).
+
+First adoption focus: [Grade 1 Math Weekly Practice](../level-2-logical-detail-and-structured-contracts/weekly-practice/README.md), not a change to product boundaries.
 
 ## Product landscape
 

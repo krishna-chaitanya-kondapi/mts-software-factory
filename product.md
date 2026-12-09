@@ -113,6 +113,21 @@ These are intended results, not claims of achieved performance. Detailed require
 
 Set numerical targets only after measures, privacy controls and a baseline are agreed.
 
+## Product goals and principles — proposed extension
+
+Goals express desired achievements; intended outcomes describe observable changes; principles guide decisions. Teachers own individual learning goals.
+
+| Proposed goal | Intended outcome | Candidate measure |
+|---|---|---|
+| Conceptual understanding and independent application | Students explain and transfer skills to unfamiliar problems | Educator-reviewed transfer tasks |
+| Proficiency and retention | Students retain and apply prior skills | Comparable longitudinal assessments |
+| Progressive instruction | Materials match learner needs and curriculum progression | Curriculum alignment and coverage |
+| Educator productivity and trust | Less preparation/correction effort and dependable materials | Preparation time and educator feedback |
+
+Product principles: understanding before memorization; progressive, age-appropriate challenge; meaningful practice; assessment that informs learning; accuracy before publication; readable materials. Binding obligations remain in rules, invariants and requirements. Factory principles remain in the [constitution](strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md#2-non-negotiable-factory-constitution).
+
+Educational outcomes concern learner change; product/user outcomes concern educator value; factory/operational outcomes concern production integrity. Existing OUT-MTS-001–005 describe enabling product/operational results; preserve their definitions and IDs. Artifact correctness does not establish learning gains. Measures, privacy, baselines and targets require approval; no learner analytics capability is added.
+
 ## 6. Boundaries and Decision Rights
 
 - Teachers own learning goals; the product owner owns product scope and priorities.
