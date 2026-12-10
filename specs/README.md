@@ -1,6 +1,6 @@
 # Specifications — progressive elaboration
 
-**Status:** Option B migration in progress. Canonical Product Definition relocated and P1 consolidated. Remaining canonical documents and review levels retain their existing locations until their bounded migration increments.
+**Status:** Option B migration in progress. Canonical Product Definition relocated and P1 consolidated; Business Architecture relocated without semantic changes. Remaining canonical documents and review levels retain their existing locations until their bounded migration increments.
 
 ## Reading sequence
 

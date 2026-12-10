@@ -35,7 +35,7 @@ downstream_ids: [BUSINESS-ARCHITECTURE-MTS, ONTOLOGY-MTS, REQUIREMENT-VERIFICATI
 last_verified_against: []
 ```
 
-[Specifications index](../README.md) · [Level 1 index](README.md) · [Next: Business Architecture](../../business-architecture.md)
+[Specifications index](../README.md) · [Level 1 index](README.md) · [Next: Business Architecture](02-business-architecture.md)
 
 ## 1. Holistic Overview
 
@@ -149,17 +149,17 @@ Runs may be weekly, class-based, topic-based or source-based. Required formats a
 
 Functional areas describe what the product must be capable of doing.
 
-Detailed capabilities, processes and rules remain in [Business Architecture](../../business-architecture.md#functional-areas-and-capabilities).
+Detailed capabilities, processes and rules remain in [Business Architecture](02-business-architecture.md#functional-areas-and-capabilities).
 
 | Functional area | Responsibility | Capabilities (scope priority) |
 |---|---|---|
-| <a id="fa-01-cur"></a>FA-01-CUR — Curriculum & Run Planning | Define learner/course scope, objectives, progression and assessment plans. | [CAP-001](../../business-architecture.md#cap-001) — Scope definition (Initial)<br>[CAP-002](../../business-architecture.md#cap-002) — Curriculum progression (Initial) |
-| <a id="fa-02-src"></a>FA-02-SRC — Content & Source Management | Discover, qualify, select, transform and author content. | [CAP-003](../../business-architecture.md#cap-003) — Source discovery and qualification (Initial)<br>[CAP-004](../../business-architecture.md#cap-004) — Content selection and authoring (Initial)<br>[CAP-005](../../business-architecture.md#cap-005) — Lessons and references (Later) |
-| <a id="fa-03-asm"></a>FA-03-ASM — Learning, Practice & Assessment | Design practice and assessments; provide corresponding answers, solutions and rubrics. | [CAP-006](../../business-architecture.md#cap-006) — Practice and assessment design (Initial)<br>[CAP-007](../../business-architecture.md#cap-007) — Answers, solutions and rubrics (Initial)<br>[CAP-008](../../business-architecture.md#cap-008) — Diagnostics and readiness (Later)<br>[CAP-009](../../business-architecture.md#cap-009) — Learner performance analysis (Deferred)<br>[CAP-010](../../business-architecture.md#cap-010) — SAT/ACT score estimation (Deferred) |
-| <a id="fa-04-mat"></a>FA-04-MAT — Educational Material Production | Compose and render student and teacher materials, including Math notation and visuals. | [CAP-011](../../business-architecture.md#cap-011) — Material composition and rendering (Initial)<br>[CAP-012](../../business-architecture.md#cap-012) — Mathematical notation and visuals (Initial) |
-| <a id="fa-05-qlt"></a>FA-05-QLT — Quality & Verification | Independently review educational content and rendered artifacts. | [CAP-013](../../business-architecture.md#cap-013) — Independent verification (Initial) |
-| <a id="fa-06-rel"></a>FA-06-REL — Release & Delivery | Authorize, publish and reconcile approved materials. | [CAP-014](../../business-architecture.md#cap-014) — Authorization, publication and reconciliation (Initial) |
-| <a id="fa-07-imp"></a>FA-07-IMP — Coverage & Improvement | Track confirmed curriculum coverage and improve production from evidence. | [CAP-015](../../business-architecture.md#cap-015) — Confirmed curriculum coverage (Initial)<br>[CAP-016](../../business-architecture.md#cap-016) — Defect-driven improvement (Initial) |
+| <a id="fa-01-cur"></a>FA-01-CUR — Curriculum & Run Planning | Define learner/course scope, objectives, progression and assessment plans. | [CAP-001](02-business-architecture.md#cap-001) — Scope definition (Initial)<br>[CAP-002](02-business-architecture.md#cap-002) — Curriculum progression (Initial) |
+| <a id="fa-02-src"></a>FA-02-SRC — Content & Source Management | Discover, qualify, select, transform and author content. | [CAP-003](02-business-architecture.md#cap-003) — Source discovery and qualification (Initial)<br>[CAP-004](02-business-architecture.md#cap-004) — Content selection and authoring (Initial)<br>[CAP-005](02-business-architecture.md#cap-005) — Lessons and references (Later) |
+| <a id="fa-03-asm"></a>FA-03-ASM — Learning, Practice & Assessment | Design practice and assessments; provide corresponding answers, solutions and rubrics. | [CAP-006](02-business-architecture.md#cap-006) — Practice and assessment design (Initial)<br>[CAP-007](02-business-architecture.md#cap-007) — Answers, solutions and rubrics (Initial)<br>[CAP-008](02-business-architecture.md#cap-008) — Diagnostics and readiness (Later)<br>[CAP-009](02-business-architecture.md#cap-009) — Learner performance analysis (Deferred)<br>[CAP-010](02-business-architecture.md#cap-010) — SAT/ACT score estimation (Deferred) |
+| <a id="fa-04-mat"></a>FA-04-MAT — Educational Material Production | Compose and render student and teacher materials, including Math notation and visuals. | [CAP-011](02-business-architecture.md#cap-011) — Material composition and rendering (Initial)<br>[CAP-012](02-business-architecture.md#cap-012) — Mathematical notation and visuals (Initial) |
+| <a id="fa-05-qlt"></a>FA-05-QLT — Quality & Verification | Independently review educational content and rendered artifacts. | [CAP-013](02-business-architecture.md#cap-013) — Independent verification (Initial) |
+| <a id="fa-06-rel"></a>FA-06-REL — Release & Delivery | Authorize, publish and reconcile approved materials. | [CAP-014](02-business-architecture.md#cap-014) — Authorization, publication and reconciliation (Initial) |
+| <a id="fa-07-imp"></a>FA-07-IMP — Coverage & Improvement | Track confirmed curriculum coverage and improve production from evidence. | [CAP-015](02-business-architecture.md#cap-015) — Confirmed curriculum coverage (Initial)<br>[CAP-016](02-business-architecture.md#cap-016) — Defect-driven improvement (Initial) |
 
 Capability labels are concise navigation aids. Full definitions and initial, later and deferred classifications remain governed by the business architecture. Capability scope is not a claim of implementation maturity.
 
@@ -251,8 +251,8 @@ For example, trustworthy educational materials require independent review:
 |---|---|
 | Product intent | [INT-MTS-001](#int-mts-001) |
 | Intended outcome | [OUT-MTS-002](#out-mts-002) |
-| Capability | [CAP-013](../../business-architecture.md#cap-013) |
-| Business rule | [RULE-004](../../business-architecture.md#rule-004) |
+| Capability | [CAP-013](02-business-architecture.md#cap-013) |
+| Business rule | [RULE-004](02-business-architecture.md#rule-004) |
 | Invariant | [INV-004](../../ontology.md#inv-004) |
 | Requirement | [REQ-MTS-004](../../requirement-verification-mapping.md#req-mts-004) |
 | Acceptance criterion | [AC-MTS-004.1](../../requirement-verification-mapping.md#ac-mts-004-1) |
@@ -289,7 +289,7 @@ The [gap register](../../requirement-verification-mapping.md#gaps-and-next-decis
 
 | Artifact | Responsibility |
 |---|---|
-| [Business Architecture](../../business-architecture.md) | Capabilities, processes, business policies and rules |
+| [Business Architecture](02-business-architecture.md) | Capabilities, processes, business policies and rules |
 | [Ontology](../../ontology.md) | Domain terms, entities, relationships and invariants |
 | [Requirement-Verification Mapping](../../requirement-verification-mapping.md) | Requirements, acceptance criteria, verification criteria and evidence relationships |
 | [Software Factory Strategy](../../strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md) | Engineering methodology, principles and factory governance |
