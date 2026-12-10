@@ -1,5 +1,7 @@
 # Minimum viable factory — progressive review workspace
 
+**Migration notice:** See the [canonical specifications index](../README.md). Product P1 is consolidated into the [canonical product](../level-1-conceptual-foundation/01-product.md); remaining review files stay here during bounded migration.
+
 **Status:** draft review structure; not a replacement for the governing strategy, intent quartet or executable implementation. Scope is a lightweight starting point for the MTS educational product and its reusable factory.
 
 ## Start here

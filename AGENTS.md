@@ -23,7 +23,7 @@ For architecture, intent, workflow, implementation and evidence reviews, apply t
 
 ## Review workspace organization
 
-For `specs/mvp/`, follow the [workspace conventions](specs/mvp/README.md): descriptive level folders, numbered primary documents, README reading index, relative navigation and diagram subfolders. Preserve canonical SVG bytes, stable IDs and approval boundaries; validate links after structural refactors.
+For `specs/`, follow the [workspace conventions](specs/README.md): descriptive level folders, numbered primary documents, README reading index, relative navigation and diagram subfolders. Preserve canonical SVG bytes, stable IDs and approval boundaries; validate links after structural refactors.
 
 ## Documentation checkpoint
 
