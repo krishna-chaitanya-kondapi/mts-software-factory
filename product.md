@@ -5,7 +5,7 @@ artifact_id: PRODUCT-MTS
 artifact_type: product
 station: M1
 status: draft
-version: 0.8
+version: 0.9
 owner: MTS / Krishna Chaitanya
 approvers: []
 source_ids:
@@ -37,31 +37,101 @@ last_verified_against: []
 
 ## 1. Holistic Overview
 
-**MTS helps teachers turn learning goals into trustworthy Math and ELA materials.** Teachers set the educational intent; MTS helps plan, prepare and verify materials; a human authorizes publication.
+### Product Intent
 
-```mermaid
-flowchart LR
-  Intent["Learning goals"] --> Plan["Plan"]
-  Plan --> Create["Select or create"]
-  Create --> Verify["Prepare and verify"]
-  Verify --> Gate{"Human approves?"}
-  Gate -->|Revise| Create
-  Gate -->|Approve| Deliver["Deliver"]
-  Deliver --> Learn["Observe and improve"]
-  Learn -.->|Approved change| Plan
-```
+<a id="int-mts-001"></a>
 
-MTS is the educational product; the Software Factory is the system used to develop it. The product is **draft** and the quartet is not yet sufficient to create the full declared scope end to end. Remaining gaps are tracked in the [requirement-verification mapping](requirement-verification-mapping.md#gaps-and-next-decisions).
+**INT-MTS-001:** Help teachers turn approved learning goals into trustworthy educational materials, improving preparation and learning through accountable review and feedback.
 
-## 2. Intent and Users
+MTS supports teachers in planning, preparing and delivering effective Math and ELA educational materials.
 
-<a id="int-mts-001"></a>**INT-MTS-001:** Help teachers turn approved learning goals into trustworthy educational materials, improving preparation and learning through accountable review and feedback.
+**The educational product exists to support learning. The Software Factory exists to build and improve that product.**
 
-| User | Product value |
+### Product Landscape
+
+![MTS Product Landscape](specs/mvp/level-1-conceptual-foundation/diagrams/01-product/factory-mts-P1-product-landscape-to-be-v2.svg)
+
+| Core offering | Purpose |
 |---|---|
-| Teachers / curriculum owners | Plan learning and prepare materials |
-| Students / families | Learn and practice with dependable materials |
-| Subject reviewers / release operators | Review evidence and deliver the approved set |
+| Weekly Practice | Develop skills and proficiency through progressive practice. |
+| Mock Assessments | Assess learning and readiness under specified conditions. |
+| Topic Mastery | Develop conceptual understanding and support revision. |
+
+Curriculum planning, source management, material production, verification, release and continuous improvement support these offerings.
+
+Math and ELA are the current subject scope. Grade 1 Math Weekly Practice is the first proposed adoption slice, not the complete product scope.
+
+### Educational Product Value Stream
+
+![Educational Product Value Stream](specs/mvp/level-1-conceptual-foundation/diagrams/01-product/factory-mts-P1-value-stream-to-be.svg)
+
+| Value dimension | Intended benefit |
+|---|---|
+| Educational | Improved understanding, proficiency, retention and independent application. |
+| Educator | Reduced preparation effort and dependable, suitable educational materials. |
+| Operational | Correct, traceable, readable and authorized deliverables. |
+
+Correct educational materials enable learning but do not, by themselves, establish improved learning.
+
+### Guiding Principles
+
+- Understanding before memorization.
+- Progressive, age-appropriate intellectual challenge.
+- Meaningful practice and assessment that informs learning.
+- Accuracy before publication.
+- Clarity and readability.
+
+These proposed educational principles guide product decisions. Binding obligations are specified through business rules, invariants and requirements.
+
+### Scope and Status
+
+Teachers retain ownership of learning goals. Subject reviewers assess educational suitability. A named human authorizes publication.
+
+Standalone lessons and separate diagnostic capabilities are later offerings. Broader learner analytics and SAT/ACT score estimates are deferred. Additional subjects are not committed scope.
+
+The product definition remains draft. Detailed subject requirements, outcome baselines, verification coverage and implementation maturity require further review.
+
+### Detailed Reading Guide
+
+- [Goals, Users and Intended Outcomes](#2-goals-users-and-intended-outcomes)
+- [Functional Areas and Capabilities](#3-functional-areas-and-capabilities)
+- [Educational Materials](#4-educational-materials)
+- [Product Outcomes and Success Evidence](#5-product-outcomes-and-success-evidence)
+- [Requirements, Boundaries and Decision Rights](#6-requirements-boundaries-and-decision-rights)
+- [Open Decisions](#7-open-decisions)
+- [Related Authoritative Artifacts](#8-related-authoritative-artifacts)
+
+---
+
+<a id="2-intent-and-users"></a>
+
+## 2. Goals, Users and Intended Outcomes
+
+<a id="product-goals-and-principles--proposed-extension"></a>
+
+### 2.1 Proposed Product Goals
+
+Goals express desired achievements; intended outcomes describe expected results. Actual outcomes require evidence.
+
+| Goal | Intended outcome | Candidate success measure |
+|---|---|---|
+| Develop conceptual understanding | Students explain underlying concepts. | Conceptual comprehension tasks |
+| Develop independent application | Students solve unfamiliar problems. | Transfer-question performance |
+| Strengthen proficiency and retention | Students accurately apply previously learned skills. | Comparable longitudinal assessments |
+| Enable progressive instruction | Materials follow appropriate curriculum progression. | Curriculum alignment and coverage |
+| Improve educator productivity and trust | Teachers prepare and use dependable materials with less correction effort. | Preparation time, defects and educator feedback |
+
+These goals and measures are proposed. Numerical targets and observation methods require approval. They do not authorize new learner analytics or collection of student data.
+
+### 2.2 Users and Beneficiaries
+
+| Participant | Product value and responsibility |
+|---|---|
+| Teachers and curriculum owners | Define learning goals, plan instruction and prepare materials. |
+| Students and families | Learn, practice and revise using dependable materials. |
+| Subject reviewers | Independently assess content correctness and educational suitability. |
+| Release operators | Deliver the authorized material set. |
+| Product owner | Own product scope, priorities and material changes. |
 
 Runs may be weekly, class-based, topic-based or source-based. Required formats and detail depend on the approved subject and artifact profile.
 
@@ -69,74 +139,141 @@ Runs may be weekly, class-based, topic-based or source-based. Required formats a
 
 <a id="functional-areas-and-capabilities"></a>
 
-The sequence follows value creation. Area IDs combine sequence and a short name; capability IDs remain in the [business architecture](business-architecture.md#functional-areas-and-capabilities).
+Functional areas describe what the product must be capable of doing.
 
-| Sequence | Functional area | Key capabilities and scope |
-|---:|---|---|
-| 1 | <a id="fa-01-cur"></a>**FA-01-CUR — Curriculum & Run Planning** | Define learners, courses and run scope; plan objectives, progression and assessment. **Initial** |
-| 2 | <a id="fa-02-src"></a>**FA-02-SRC — Content & Source Management** | Discover sources; select, transform or author content (**initial**). Standalone lessons and references are **later**. |
-| 3 | <a id="fa-03-asm"></a>**FA-03-ASM — Learning, Practice & Assessment** | Design practice and assessments; provide answers, solutions and rubrics (**initial**). Diagnostics are **later**; learner analysis and SAT/ACT estimates are **deferred**. |
-| 4 | <a id="fa-04-mat"></a>**FA-04-MAT — Educational Material Production** | Compose and render student/teacher materials; support Math notation and visuals. **Initial** |
-| 5 | <a id="fa-05-qlt"></a>**FA-05-QLT — Quality & Verification** | Independently review educational content and rendered artifacts. **Initial** |
-| 6 | <a id="fa-06-rel"></a>**FA-06-REL — Release & Delivery** | Authorize, publish and reconcile the approved materials. **Initial** |
-| 7 | <a id="fa-07-imp"></a>**FA-07-IMP — Coverage & Improvement** | Track confirmed curriculum coverage and learn from defects. **Initial** |
+Detailed capabilities, processes and rules remain in [Business Architecture](business-architecture.md#functional-areas-and-capabilities).
 
-**Priority** describes intended product scope, not implementation maturity. Math and ELA are current subjects; other subjects are not committed scope.
+| Functional area | Responsibility | Capability references |
+|---|---|---|
+| <a id="fa-01-cur"></a>FA-01-CUR — Curriculum & Run Planning | Define learner/course scope, objectives, progression and assessment plans. | [CAP-001](business-architecture.md#cap-001), [CAP-002](business-architecture.md#cap-002) |
+| <a id="fa-02-src"></a>FA-02-SRC — Content & Source Management | Discover, qualify, select, transform and author content. | [CAP-003](business-architecture.md#cap-003)–[005](business-architecture.md#cap-005) |
+| <a id="fa-03-asm"></a>FA-03-ASM — Learning, Practice & Assessment | Design practice and assessments; provide corresponding answers, solutions and rubrics. | [CAP-006](business-architecture.md#cap-006)–[010](business-architecture.md#cap-010) |
+| <a id="fa-04-mat"></a>FA-04-MAT — Educational Material Production | Compose and render student and teacher materials, including Math notation and visuals. | [CAP-011](business-architecture.md#cap-011)–[012](business-architecture.md#cap-012) |
+| <a id="fa-05-qlt"></a>FA-05-QLT — Quality & Verification | Independently review educational content and rendered artifacts. | [CAP-013](business-architecture.md#cap-013) |
+| <a id="fa-06-rel"></a>FA-06-REL — Release & Delivery | Authorize, publish and reconcile approved materials. | [CAP-014](business-architecture.md#cap-014) |
+| <a id="fa-07-imp"></a>FA-07-IMP — Coverage & Improvement | Track confirmed curriculum coverage and improve production from evidence. | [CAP-015](business-architecture.md#cap-015)–[016](business-architecture.md#cap-016) |
 
-## 4. Educational Material
+Initial, later and deferred capability classifications remain governed by the business architecture. Capability scope is not a claim of implementation maturity.
 
-The catalog combines shared deliverables and records subject-specific structure in notes. `#` gives the overall priority sequence. Periodicity is a typical trigger, not a fixed calendar.
+## 4. Educational Materials
 
-| # | Educational material | Short description | Subject | Periodicity | Math notes / structure | ELA notes / structure |
-|---:|---|---|---|---|---|---|
-| 1 | Weekly practice worksheet | Builds planned practice across the instructional period. | Math, ELA | Weekly | Grade/course and week; daily sections; approved practice mix; questions. | Grade/week; passages; comprehension and vocabulary; evidence references as applicable. |
-| 2 | Answer and solution key | Provides teacher answers and support matched to assessable materials. | Math, ELA | With each assessable worksheet/test | Item-matched answers; worked methods; scoring where applicable. | Item-matched answers; passage evidence/rationale; acceptable responses where relevant. |
-| 3 | Topic cheatsheet / summary sheet | Supports concise review and recall. | Math, ELA | Per topic, unit or revision period | Concepts/formulas; method steps; checked examples; conditions. | Key language/reading/writing concepts; concise rules; examples or vocabulary. |
-| 4 | Mock / benchmark assessment | Measures learning under specified assessment conditions. | Math, ELA | Per assessment window or request | Selected questions; preserve source notation/figures; timing/scoring when specified. | Selected passages/items; timing/scoring when specified; answer mapping. |
-| 5 | Class / topic practice | Focuses practice on a lesson, session or skill. | Math, ELA | Per class, topic or assignment | Learning target; examples/directions; sequenced practice; key as needed. | Grammar, vocabulary, writing or reading tasks; texts/prompts; rubric/key as needed. |
-| 6 | Lesson plan / teaching notes | Guides instruction for a lesson or sequence. | Math, ELA | Per lesson or unit | Objectives; teaching sequence; activities/examples; checks for understanding. | Objectives; teaching sequence; texts/examples; activities; checks for understanding. |
-| 7 | Diagnostic / readiness assessment | Identifies readiness or gaps for a bounded purpose. | Math, ELA | When a readiness decision is needed | Target skills/items; scoring assumptions; interpretation and uncertainty. | Reading/language targets; diagnostic prompts; scoring rubric; interpretation and uncertainty. |
+<a id="4-educational-material"></a>
 
-## 5. Product Outcomes
+The catalog preserves the existing material types and priority sequence. Periodicity is a typical trigger rather than a fixed calendar.
 
+| # | Material | Purpose / trigger | Math specialization | ELA specialization |
+|---|---|---|---|---|
+| 1 | Weekly practice worksheet | Planned practice; weekly | Grade/course, week, daily sections, approved practice mix and questions | Grade/week, passages, comprehension, vocabulary and evidence references as applicable |
+| 2 | Answer and solution key | Support each applicable assessable worksheet/test | Matched answers, worked methods and scoring where applicable | Matched answers, passage evidence, rationale and acceptable responses where relevant |
+| 3 | Topic cheatsheet / summary sheet | Concept review; topic, unit or revision period | Concepts, formulas, methods, checked examples and conditions | Language, reading/writing concepts, rules, examples and vocabulary |
+| 4 | Mock / benchmark assessment | Assess learning; assessment window or request | Selected questions, preserve source notation and figures, timing/scoring when specified | Selected passages and items, timing/scoring when specified, answer mapping |
+| 5 | Class / topic practice | Develop a targeted skill; class, topic or assignment | Learning target, examples/directions, sequenced practice and key as needed | Grammar, vocabulary, reading/writing tasks, texts/prompts and rubric/key as needed |
+| 6 | Lesson plan / teaching notes | Guide instruction; lesson or unit | Objectives, teaching sequence, activities/examples and understanding checks | Objectives, teaching sequence, texts/examples, activities and understanding checks |
+| 7 | Diagnostic / readiness assessment | Identify bounded readiness or learning gaps | Target skills/items, scoring assumptions, interpretation and uncertainty | Language/reading skills, diagnostic prompts, scoring rubric, interpretation and uncertainty |
+
+All listed material types apply to Math and ELA.
+
+The catalog includes future offerings; it does not activate later or deferred capabilities.
+
+The initial MVP focuses on Weekly Practice, Mock Assessments and Topic Mastery. Answer and solution keys are supporting artifacts across applicable offerings.
+
+## 5. Product Outcomes and Success Evidence
+
+<a id="5-product-outcomes"></a>
 <a id="product-outcomes"></a>
 
-These are intended results, not claims of achieved performance. Detailed requirements and checks live in the [M3 mapping](requirement-verification-mapping.md).
+The following existing outcomes describe product-enabling and operational results. Their identifiers and intended meanings are preserved.
 
-| Outcome | Intended result |
-|---|---|
-| <a id="out-mts-001"></a>**OUT-MTS-001 — Scope fidelity** | Approved objectives and artifacts are accounted for; exclusions are respected. |
-| <a id="out-mts-002"></a>**OUT-MTS-002 — Educational correctness** | Released assessable content and its support receive independent review. |
-| <a id="out-mts-003"></a>**OUT-MTS-003 — Source integrity** | Source, permission and required fidelity are clear. |
-| <a id="out-mts-004"></a>**OUT-MTS-004 — Artifact and release integrity** | The approved materials are matched, checked and delivered to the confirmed destination. |
-| <a id="out-mts-005"></a>**OUT-MTS-005 — Improvement** | Baseline evidence and observations guide approved improvements. |
-
-Set numerical targets only after measures, privacy controls and a baseline are agreed.
-
-## Product goals and principles — proposed extension
-
-Goals express desired achievements; intended outcomes describe observable changes; principles guide decisions. Teachers own individual learning goals.
-
-| Proposed goal | Intended outcome | Candidate measure |
+| Outcome | Intended result | Requirement references |
 |---|---|---|
-| Conceptual understanding and independent application | Students explain and transfer skills to unfamiliar problems | Educator-reviewed transfer tasks |
-| Proficiency and retention | Students retain and apply prior skills | Comparable longitudinal assessments |
-| Progressive instruction | Materials match learner needs and curriculum progression | Curriculum alignment and coverage |
-| Educator productivity and trust | Less preparation/correction effort and dependable materials | Preparation time and educator feedback |
+| <a id="out-mts-001"></a>OUT-MTS-001 — Scope fidelity | Approved objectives and artifacts are accounted for; exclusions are respected. | [REQ-001](requirement-verification-mapping.md#req-mts-001), [REQ-007](requirement-verification-mapping.md#req-mts-007) |
+| <a id="out-mts-002"></a>OUT-MTS-002 — Educational correctness | Released assessable content and its support receive independent review. | [REQ-003](requirement-verification-mapping.md#req-mts-003), [REQ-004](requirement-verification-mapping.md#req-mts-004) |
+| <a id="out-mts-003"></a>OUT-MTS-003 — Source integrity | Source, permission and required fidelity are clear. | [REQ-002](requirement-verification-mapping.md#req-mts-002) |
+| <a id="out-mts-004"></a>OUT-MTS-004 — Artifact and release integrity | The approved materials are matched, checked and delivered to the confirmed destination. | [REQ-005](requirement-verification-mapping.md#req-mts-005), [REQ-006](requirement-verification-mapping.md#req-mts-006), [REQ-009](requirement-verification-mapping.md#req-mts-009) |
+| <a id="out-mts-005"></a>OUT-MTS-005 — Improvement | Baseline evidence and observations guide approved improvements. | [REQ-008](requirement-verification-mapping.md#req-mts-008) |
 
-Product principles: understanding before memorization; progressive, age-appropriate challenge; meaningful practice; assessment that informs learning; accuracy before publication; readable materials. Binding obligations remain in rules, invariants and requirements. Factory principles remain in the [constitution](strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md#2-non-negotiable-factory-constitution).
+The corresponding acceptance and verification criteria remain in the [Requirement-Verification Mapping](requirement-verification-mapping.md).
 
-Educational outcomes concern learner change; product/user outcomes concern educator value; factory/operational outcomes concern production integrity. Existing OUT-MTS-001–005 describe enabling product/operational results; preserve their definitions and IDs. Artifact correctness does not establish learning gains. Measures, privacy, baselines and targets require approval; no learner analytics capability is added.
+### Output vs. Outcome — Weekly Practice Example
 
-## 6. Boundaries and Decision Rights
+| Concept | Example |
+|---|---|
+| Learning goal | Develop independent arithmetic skills. |
+| Product output | Grade 1 weekly worksheet and answer key. |
+| Verification | Correct answers, matched key and approved presentation. |
+| Validation | Practice is suitable for the intended learning objectives. |
+| Intended educational outcome | Students independently apply the practiced skills. |
+| Observed educational outcome | Student performance demonstrated through appropriate assessment (illustrative, not measured here). |
+
+Verification establishes artifact conformance. Validation establishes fitness for intended educational use. Observation establishes evidence of realized educational benefits.
+
+No achieved outcome or numerical target is asserted without an appropriate observation method and evidence. Set targets after measures, privacy controls and baselines are agreed.
+
+## 6. Requirements, Boundaries and Decision Rights
+
+<a id="6-boundaries-and-decision-rights"></a>
+
+### Requirements and Traceability
+
+Intent and goals motivate capabilities. Requirements specify the behavior, properties and constraints necessary to realize those capabilities and intended outcomes.
+
+Acceptance and verification criteria establish the conditions and evidence for assessing requirements.
+
+For example, trustworthy educational materials require independent review:
+
+| Traceability entity | Existing reference |
+|---|---|
+| Product intent | [INT-MTS-001](#int-mts-001) |
+| Intended outcome | [OUT-MTS-002](#out-mts-002) |
+| Capability | [CAP-013](business-architecture.md#cap-013) |
+| Business rule | [RULE-004](business-architecture.md#rule-004) |
+| Invariant | [INV-004](ontology.md#inv-004) |
+| Requirement | [REQ-MTS-004](requirement-verification-mapping.md#req-mts-004) |
+| Acceptance criterion | [AC-MTS-004.1](requirement-verification-mapping.md#ac-mts-004-1) |
+| Verification criterion | [VC-MTS-004](requirement-verification-mapping.md#vc-mts-004) |
+
+The [Requirement and Acceptance Catalog](requirement-verification-mapping.md#requirement-and-acceptance-catalog) remains the authoritative home for detailed requirements and criteria.
+
+### Boundaries and Authority
 
 - Teachers own learning goals; the product owner owns product scope and priorities.
 - Subject reviewers judge educational suitability; a named human authorizes publication.
 - MTS does not silently change intent, bypass source permissions or treat staging as publication.
-- Business flows and rules belong in [business architecture](business-architecture.md); shared terms belong in the [ontology](ontology.md); acceptance and evidence belong in the [M3 mapping](requirement-verification-mapping.md).
+- Privacy, source permission, artifact integrity and release authority govern applicable workflows.
+- Factory engineering principles remain in the [Factory Strategy](strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md#2-non-negotiable-factory-constitution).
 
 ## 7. Open Decisions
 
-Close the subject-specific behavior, artifact profiles, exception authority, release semantics and verification criteria needed for the agreed Math and ELA scope. Establish current maturity and outcome baselines with evidence. The [gap register](requirement-verification-mapping.md#gaps-and-next-decisions) is the authoritative detail.
+| Decision | Required clarification |
+|---|---|
+| Product scope | Ratify initial offering scope and subject-specific behavior. |
+| Educational outcomes | Agree observation methods, privacy safeguards, baselines and success measures. |
+| Artifact profiles | Establish presentation, branding, readability and accessibility requirements. |
+| Quality and release | Resolve subject-specific criteria, review responsibilities, exception authority and release semantics. |
+| Implementation maturity | Establish which capabilities are implemented, verified, released and observed. |
 
-Historical inputs and their provenance are recorded in the document metadata and [source inventory](source-material/README.md); they are evidence, not automatic authority.
+The [gap register](requirement-verification-mapping.md#gaps-and-next-decisions) remains the authoritative record of detailed gaps.
+
+## 8. Related Authoritative Artifacts
+
+| Artifact | Responsibility |
+|---|---|
+| [Business Architecture](business-architecture.md) | Capabilities, processes, business policies and rules |
+| [Ontology](ontology.md) | Domain terms, entities, relationships and invariants |
+| [Requirement-Verification Mapping](requirement-verification-mapping.md) | Requirements, acceptance criteria, verification criteria and evidence relationships |
+| [Software Factory Strategy](strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md) | Engineering methodology, principles and factory governance |
+| [MVP Review Workspace](specs/mvp/README.md) | Progressive conceptual, logical, implementation and technical reviews |
+
+Historical inputs and provenance remain in artifact metadata and the [source inventory](source-material/README.md). Historical evidence is not automatic authority.
+
+### Visual Provenance
+
+The revised Product Landscape SVG was explicitly approved by the human owner in conversation and persisted in commit `66375c5ca04af208637259ab4a8ef14c50fa610c`.
+
+Approved source SHA-256:
+
+`b26427fba2a2c34c51c05f4f92fb0a2dd5839a464373ea2a29d267db8e019eec`
+
+The previous Product Landscape SVG and its approval history remain preserved. The existing Educational Product Value Stream is reused without modification.
+
+Visual approval does not establish approval of the entire product definition, implementation readiness or authorization to release.
