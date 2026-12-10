@@ -1,7 +1,7 @@
 # Level 1 — Architecture axes and overlays
 
 [Previous: 01-product](01-product.md) · [Level 1 index](README.md) · [Next: 03-definition-of-done](03-definition-of-done.md) · 2 of 4
-**ID:** RVC-ARCH-MTS-L1 · **State:** To-be conceptual review with known operating context · **Status:** Approved conceptual review view · **Revision:** 2 · **Discipline:** Reviewability Engineering 1.1.0 · **Owner:** MTS architecture owner (role)
+**ID:** RVC-ARCH-MTS-L1 · **State:** To-be conceptual review with known operating context · **Status:** Proposed revision; previous approval retained for baseline only · **Revision:** 3 · **Discipline:** Reviewability Engineering 1.1.0 · **Owner:** MTS architecture owner (role)
 
 ## Holistic overview
 
@@ -10,6 +10,10 @@ Three axes explain what MTS does, what information it manages and which systems 
 ![Architecture kernel and overlays](diagrams/02-architecture/factory-mts-L1-I1-C1-architecture-overview-to-be.svg)
 
 **Baseline:** [legacy weekly implementation mapping](https://github.com/krishna-chaitanya-kondapi/mts-crossmodel/blob/master/specs/generate_weekly_practice_worksheets/README.md), derived from the November 16, 2026 Math/ELA retrospective, and inspected legacy gate/publisher/printer code. The current repository contains an [MCQ validator](../../../src/mts_factory/assessment/mcq_quality.py), [schema](../../../contracts/assessment/mcq-question-bank.schema.json) and [tests](../../../tests/test_mcq_quality.py); presence is not execution evidence. Baseline labels: **Observed** = recorded in prior workflow mapping; **Repo** = code exists; **Partial** = integration or coverage incomplete; **Proposed** = new target. No fresh production run or security audit was conducted.
+
+## Requirements, constraints and invariants
+
+Functional requirements specify capabilities/behavior; non-functional requirements specify quality properties and constraints across the three axes. A rule directs behavior; an invariant preserves a condition in its defined scope; a guardrail implements protection. Domain invariants live in [ontology](../../../ontology.md#invariants), business rules in [business architecture](../../../business-architecture.md#business-rules), and requirements in the [mapping](../../../requirement-verification-mapping.md). Q1/T1/B1/R1/S1 overlays refine applicable obligations, authority and enforcement; V1 establishes evidence and E1 executes controls. Example: approved scope (INV-001) is assessed by VC-MTS-001 and protected by authorized selection/destination controls. This is conceptual, not runtime evidence.
 
 ## L1 — Business Process Landscape (RVC-L1-BPL)
 

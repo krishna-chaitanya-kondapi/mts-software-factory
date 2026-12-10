@@ -292,18 +292,61 @@ Every M-station owns an authoritative artifact contract. Agents may draft and ma
 
 #### Documentation standard for artifact Markdown
 
-This standard applies to every authoritative Markdown artifact (`*.md`), including product, ontology, business architecture, requirements, architecture, design, implementation, verification and learning documents, whether the artifact is an aggregate or an independently stored record.
+This standard applies to every authoritative Markdown artifact, aggregate or atomic, across product, architecture, implementation, verification and learning. Its purpose is to make complex ideas easy to understand, review, verify and act upon without sacrificing accuracy or essential detail.
 
-Organize each artifact in this order:
+**Principles.** Start from first principles; explain the whole before the parts; use Richard Feynman-inspired simplicity and Michael Clay Thompson-inspired language precision; choose the right visualization at the right level; connect unfamiliar ideas to familiar systems; disclose detail progressively; group related entities by function and sequence them logically; produce minimum sufficient documentation.
 
-1. **Holistic overview (normally 1–2 pages).** Explain the artifact's purpose, the problem or outcome it addresses, how its major parts fit together, its important decisions and constraints, and the status, evidence, risks and downstream implications a reviewer needs. Use a diagram, flowchart, table or other visualization when it makes the whole easier to understand. The overview should let a human conduct most routine reviews and explain the artifact's essential meaning without reading every detail. It is a substantive account, not merely an abstract or a list of headings.
-2. **Detailed drill-down.** Present the complete content in a logical order, with clear headings, examples where useful, and links to authoritative related artifacts and atomic records. The overview must accurately represent this detail; it must not introduce a separate or conflicting source of truth.
+**Structure and guidelines.** Organize each artifact into two complementary parts:
 
-Write in a **Feynman-inspired** style: start from the basic idea, use direct and familiar language, explain why as well as what and how, define specialized terms when introduced, and use concrete examples or analogies when they clarify the concept. Use visuals to expose structure, sequence, comparison or relationships that would otherwise take effort to infer. Simplicity must not erase important qualifications, uncertainty, evidence or trade-offs.
+1. **Holistic overview (normally 1–2 pages).** Explain purpose, problem/outcome, major concepts and relationships, key decisions, constraints, status, evidence, risks and downstream implications. Enable routine human review without requiring every detail. The page target is flexible, not a hard limit.
+2. **Detailed drill-down.** Present complete definitions, specifications, examples and evidence in logical order. Use implementation-specific examples and compare-and-contrast tables where distinctions matter. Provide a table of contents, navigation and links to authoritative sources when complexity warrants them.
 
-The page count is a target for a useful overview, not a reason to add filler: a genuinely small artifact may need less space, while a broad artifact may use the full two pages. High-risk, ambiguous or consequential decisions still require review of the relevant detailed sections and evidence. Keep the overview current with the artifact and link readers directly to the drill-down.
+Explain why, what and how in direct, familiar language; define specialized terms when introduced. The overview must faithfully represent the detail and may serve as the L1 review lens without a duplicate summary. High-risk, ambiguous or consequential decisions still require review of detailed evidence.
 
-The overview may serve as the artifact's L1 review lens; do not create a duplicate summary when the same content can meet both needs. Summaries and visualizations aid navigation and review but never silently replace the authoritative artifact or its evidence.
+**Functional grouping and logical sequencing.** Organize collections of related engineering entities within their existing authoritative documents to enable holistic understanding, efficient review and easier correlation across artifacts.
+
+- Group requirements, policies, rules, invariants, verification criteria and other applicable entities by functional area, using its stable ID and descriptive name.
+- Follow the canonical functional-area sequence consistently across related documents; within each group, prefer business process flow, logical dependency or execution order where meaningful, otherwise stable entity ID order.
+- Explicitly identify shared and cross-cutting entities; retain one authoritative definition and reference it from other applicable areas as needed.
+- For factory-oriented documentation, use the applicable factory functional area or engineering discipline.
+- Preserve canonical entity identities, definitions, authoritative locations and traceability regardless of presentation order.
+
+Use short functional-area names linked to canonical IDs and full names when full labels would make tables lengthy. Use alternative grouping or sequencing when it better serves the intended review purpose; do not force artificial functional associations. This is a presentation convention, not a requirement to introduce new documents, registries or metadata schemas.
+
+**Artifact organization and progressive elaboration.** Keep one authoritative definition in one canonical location. Use the canonical holistic overview as the conceptual review entry point; deeper levels add distinct logical, implementation or technical detail and reference existing definitions rather than duplicate them. Follow the [specification organization](../../specs/README.md) and Reviewability Engineering naming conventions.
+
+**Visualization engineering.** Select the right view for the perspective, level of abstraction, audience and review intent. Prefer established patterns: business process landscapes and swimlanes for functional understanding; C4 context/container/component/code views for application understanding; concept maps, ontology and ERDs for information understanding; lifecycle/state/sequence and feedback-loop views for behavior; trace matrices, quality maps and dashboards for verification and evidence. Progressively elaborate the same subject without importing unnecessary lower-level detail; MVP review depth and C4 abstraction are related but not identical. Each visual must answer a meaningful question. Use the minimum sufficient complementary views and follow the authoritative [Reviewability Engineering standard](../reviewability-engineering/REVIEWABILITY-STANDARD.md) and [pattern catalog](../reviewability-engineering/review-patterns.yaml) for selection, naming, abstraction, fidelity and persistence.
+
+**Analogical thinking.** Where useful, explain unfamiliar concepts through traditional computing (programming, memory, contracts, operating systems, control flow), human anatomy and physiology (homeostasis, immunity, regulation, coordination, adaptation), concrete MTS implementations and familiar natural/everyday systems. Use side-by-side comparisons or similarly arranged diagrams where helpful. State meaningful differences and limitations; analogies do not replace precise definitions. Select rather than force analogies to preserve conciseness.
+
+**Documentation invariants.** Preserve approved intent, scope and decisions; one fact has one authoritative home; preserve stable IDs and applicable trace relationships; distinguish assumptions, draft content and unverified results from established facts; preserve approved canonical visual sources until revision is authorized; visuals and text must not contradict authoritative specifications within the same scope and revision; never confuse review with implementation or release authorization.
+
+**Verification criteria.** Reuse applicable Reviewability Engineering criteria and evidence accounting; these checks clarify their application to Markdown, not a competing registry.
+
+| Criterion | Expected evidence |
+|---|---|
+| Accuracy | Definitions, examples and technical statements checked against sources |
+| Consistency | Overview, detail and visuals agree; scope and abstraction match the intended view |
+| Completeness | Required scope covered; unresolved gaps explicit |
+| Traceability | Applicable IDs, source references, links and functional-area associations valid; canonical identities preserved |
+| Structural compliance | Applicable documentation and reviewability conventions satisfied, including functional grouping and logical sequencing where appropriate |
+| Governance compliance | Invariants, evidence limits and approval boundaries preserved |
+
+**Evaluation rubric.** Assess applicable dimensions as Insufficient (material improvement needed), Adequate (meets intended review need), or Strong (effective with minimal unnecessary complexity). Record rationale and mark nonapplicable dimensions with reason.
+
+| Dimension | Evaluation question |
+|---|---|
+| Clarity | Can the intended reader understand and explain the idea? |
+| Holistic understanding | Are the whole and major relationships apparent? |
+| Precision | Are related concepts clearly distinguished? |
+| Conciseness | Does each section add meaningful information? |
+| Visual effectiveness | Is the view appropriate to its perspective and depth, readable, consistent across views and free of unnecessary complexity? |
+| Examples and analogies | Do suitable examples and mental models connect concepts to familiar systems and practice? |
+| Reviewability | Can the reader make informed decisions with reasonable effort, navigate related entities by function and follow a meaningful sequence? |
+
+Semantic contradictions, unauthorized visual changes and other mandatory correctness or integrity failures are verification blockers, not merely low rubric scores.
+
+**Definition of Done — review readiness.** Purpose, scope and applicable requirements addressed; mandatory verification criteria satisfied; applicable rubric dimensions adequate or stronger; no unresolved blocking findings or invariant violations; sources, traceability, evidence limitations and open decisions recorded; applicable Reviewability Engineering conditions satisfied. Record pending checks for drafts; missing evidence is not a pass. Human approval is a separate decision governed by applicable authority and review contract. Document readiness does not establish product/run completion. Review granularity and autonomy are resolved by the applicable operating mode, not a permanent one-document-at-a-time constraint.
 
 #### Progressive drill-down model
 

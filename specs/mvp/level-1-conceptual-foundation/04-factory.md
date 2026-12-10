@@ -1,7 +1,7 @@
 # Level 1 — Factory operating model
 
 [Previous: 03-definition-of-done](03-definition-of-done.md) · [Level 1 index](README.md) · [Next level](../level-2-logical-detail-and-structured-contracts/README.md) · 4 of 4
-**ID:** RVC-FACTORY-MTS-L1 · **State:** To-be minimum operating model · **Status:** Approved conceptual review view · **Revision:** 1 · **Discipline:** Reviewability Engineering 1.1.0 · **Owner:** factory owner (role)
+**ID:** RVC-FACTORY-MTS-L1 · **State:** To-be minimum operating model · **Status:** Proposed revision; previous approval retained for baseline only · **Revision:** 2 · **Discipline:** Reviewability Engineering 1.1.0 · **Owner:** factory owner (role)
 
 The engineering factory uses M0–M8 to build the product. The educational product uses PreRun / Run / PostRun to generate materials. Both need verifiable completion, correction and observation; their run IDs and evidence must remain distinguishable.
 
@@ -65,6 +65,22 @@ Guardrail lifecycle: define → resolve → approve → enforce → verify → c
 | Reviewability | Preserve approved visuals | SVG/naming profile | Source hash/readback |
 
 Example: resolve two-page Math profile in RunSpec, render, verify actual page count plus readability and intact content, adjust permitted layout and rerender, log attempts and final result. A passing page count alone does not prove satisfactory presentation.
+
+### Governance semantics and traceability
+
+| Concept | Role | Example |
+|---|---|---|
+| Principle | Guide decisions | Evidence beats confidence |
+| Policy | Governing directive | Independent review required |
+| Rule | Prescribed action/decision | RULE-004: independently review assessable items |
+| Invariant | Condition preserved in scope | INV-004: released items have independent review |
+| Requirement | Specify obligation | REQ-MTS-004 |
+| Configuration | Permitted variation | Approved grade/template |
+| Guardrail | Prevent/detect violations | Block release without evidence |
+| Verification criterion | Establish conformance | VC-MTS-004 |
+| DoD / FCC | Define/pin completion conditions | Required review and human gates |
+
+Policy → rule/invariant → requirement → enforcement is a trace view, not a strict hierarchy. Invariants may originate in domain semantics; rules need not be invariants. Scope and authorized exceptions must be explicit. Keep factory principles in strategy, rules in business architecture, invariants in ontology and REQ/AC/VC in the mapping. RunSpec resolves controls/configuration; FCC selects evidence and decisions before execution. See [pilot](../level-2-logical-detail-and-structured-contracts/weekly-practice/README.md).
 
 ## E1 — Harness & Execution Engineering
 

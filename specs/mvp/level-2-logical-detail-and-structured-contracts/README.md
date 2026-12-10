@@ -1,6 +1,8 @@
 # Level 2 — Logical detail and structured contracts
 
-**Status:** deferred; create only the artifacts needed by a selected slice.
+**Status:** first pilot draft for review; other slices deferred.
+
+Start with [Weekly Practice — Grade 1 Math](weekly-practice/README.md).
 
 Candidate architecture views: L2 logical process swimlane, I2 taxonomy (I2-TAX) and ontology (I2-ONT), C2 container diagram. Reuse existing entity and business IDs. Link more precise knowledge retrieval, workflow state, RunSpec and completion contracts, retry policy and event definitions when needed; these may already live in authoritative repository files. No mandatory K2/E2/V2/R2/O2 taxonomy is assumed yet.
 

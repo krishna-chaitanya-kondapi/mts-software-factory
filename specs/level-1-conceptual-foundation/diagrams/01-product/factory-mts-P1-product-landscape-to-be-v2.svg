@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="960" viewBox="0 0 1040 960" role="img" aria-labelledby="title desc">
+<title id="title">MTS Learning, Practice and Assessment — Product Landscape</title>
+<desc id="desc">Educational intent guides the MTS product. Curriculum and source management support Weekly Practice, Mock Assessments and Topic Mastery. Production, quality, release, coverage and improvement support all offerings. The product enables educational and educator value. The separate MTS Software Factory builds and improves the product.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#64748b"/></marker></defs>
+<rect width="1040" height="960" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172b40" text-anchor="middle">
+<text x="520" y="38" font-size="13" font-weight="700" letter-spacing="2" fill="#64748b">P1 · PRODUCT LANDSCAPE · PROPOSED REVISION</text>
+<rect x="180" y="58" width="680" height="94" rx="13" fill="#f4f6f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="520" y="87" font-size="25" font-weight="700">Educational intent</text>
+<text x="520" y="114" font-size="17">Help teachers support effective learning</text>
+<text x="520" y="136" font-size="15" fill="#526477">Understanding · Proficiency · Retention · Application</text>
+<path d="M520 152V182" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="185" width="884" height="467" rx="18" fill="#f8fbff" stroke="#7293c0" stroke-width="2"/>
+<text x="490" y="221" font-size="25" font-weight="700">MTS Learning, Practice &amp; Assessment</text>
+<text x="490" y="247" font-size="16" fill="#526477">Educational product · Math and ELA</text>
+<rect x="76" y="267" width="828" height="60" rx="8" fill="#e9f0fa" stroke="#a6bbd8"/>
+<text x="490" y="292" font-size="13" font-weight="700" letter-spacing="1" fill="#3e608f">FOUNDATIONAL CAPABILITIES</text>
+<text x="490" y="314" font-size="19" font-weight="600">Curriculum &amp; Run Planning · Content &amp; Source Management</text>
+<text x="490" y="358" font-size="14" font-weight="700" letter-spacing="1.5" fill="#3e608f">CORE OFFERINGS</text>
+<g fill="#ffffff" stroke="#91acd0" stroke-width="1.5"><rect x="76" y="374" width="264" height="126" rx="10"/><rect x="358" y="374" width="264" height="126" rx="10"/><rect x="640" y="374" width="264" height="126" rx="10"/></g>
+<g font-size="21" font-weight="700"><text x="208" y="410">Weekly Practice</text><text x="490" y="410">Mock Assessments</text><text x="772" y="410">Topic Mastery</text></g>
+<g font-size="16" fill="#526477"><text x="208" y="441">Build skills through</text><text x="208" y="463">progressive practice</text><text x="490" y="441">Assess learning under</text><text x="490" y="463">specified conditions</text><text x="772" y="441">Understand and</text><text x="772" y="463">review concepts</text></g>
+<rect x="76" y="520" width="828" height="58" rx="8" fill="#e9f5f2" stroke="#9bc3b8"/>
+<text x="490" y="542" font-size="13" font-weight="700" letter-spacing="1" fill="#326c60">SHARED DELIVERY CAPABILITIES</text>
+<text x="490" y="564" font-size="19" font-weight="600">Material Production · Quality &amp; Verification · Release &amp; Delivery</text>
+<rect x="76" y="590" width="828" height="42" rx="8" fill="#e9f5f2" stroke="#9bc3b8"/>
+<text x="490" y="617" font-size="19" font-weight="600">Coverage &amp; Improvement</text>
+<path d="M490 652V683" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="180" y="686" width="620" height="100" rx="12" fill="#edf7ee" stroke="#86b792" stroke-width="1.5"/>
+<text x="490" y="714" font-size="23" font-weight="700">Intended educational &amp; educator value</text>
+<text x="490" y="741" font-size="17">Students learn and apply skills · Teachers save preparation effort</text>
+<text x="490" y="765" font-size="14" fill="#526477">Actual learning gains require observation and evidence.</text>
+<rect x="48" y="822" width="884" height="94" rx="12" fill="#f4f6f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="490" y="854" font-size="24" font-weight="700">MTS Software Factory</text>
+<text x="490" y="881" font-size="17">Builds and improves the educational product</text>
+<text x="490" y="901" font-size="14" fill="#526477">Separate engineering scope</text>
+<path d="M932 869H990V418H936" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="1006" y="645" transform="rotate(-90 1006 645)" font-size="14" fill="#526477">Builds &amp; improves</text>
+<text x="520" y="944" font-size="13" fill="#64748b">Conceptual view · Offerings are review groupings, not new functional-area IDs · No implementation claim</text>
+</g></svg>

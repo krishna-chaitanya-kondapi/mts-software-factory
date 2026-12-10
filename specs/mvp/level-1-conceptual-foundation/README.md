@@ -1,10 +1,12 @@
 # Level 1 — Conceptual Foundation
 
+**Migration notice:** The [new Level 1 index](../../level-1-conceptual-foundation/README.md) is the canonical reading entry point. Product P1 has moved; other review files remain temporarily here.
+
 **Status:** All four Level 1 review documents individually approved. Overall Reviewability Engineering completion audit pending; implementation readiness is not established.
 
 | Document | Review views | Existing authoritative inputs |
 |---|---|---|
-| [01-product.md](01-product.md) | P1 — Product Intent Canvas (approved review view) | [product](../../../product.md) |
+| [01-product.md](../../level-1-conceptual-foundation/01-product.md) | P1 — Product Intent Canvas (approved review view) | [product](../../level-1-conceptual-foundation/01-product.md) |
 | [02-architecture.md](02-architecture.md) | Approved review view: L1 — Business Process Landscape; I1 — Domain Concept Map; C1 — System Context; Q1 — Quality; T1 — Technology; B1 — Cost; R1 — Responsibility (legacy A1); S1 — Security | [business architecture](../../../business-architecture.md), [ontology](../../../ontology.md), [strategy](../../../strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md#4-m4-the-3d-architecture-kernel) |
 | [03-definition-of-done.md](03-definition-of-done.md) | V1 — Definition of Done Matrix (approved review view) | [requirement-verification mapping](../../../requirement-verification-mapping.md), [strategy verification design](../../../strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md#3c-verification-driven-development-and-hierarchical-evidence) |
 | [04-factory.md](04-factory.md) | Approved review view: K1 — Knowledge & Context Map; E1 — Execution Lifecycle Map; N1 — Convergence & Recovery Map (legacy R1); O1 — Observability & Learning Map | [strategy](../../../strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md) |
@@ -13,7 +15,7 @@ Existing A1 (Authority) and R1 (Convergence & Recovery) are legacy MVP IDs; cano
 
 ## Document reading sequence
 
-1. [Product](01-product.md) — desired outcomes and scope.
+1. [Product](../../level-1-conceptual-foundation/01-product.md) — desired outcomes and scope.
 2. [Architecture](02-architecture.md) — solution structure and constraints.
 3. [Definition of Done](03-definition-of-done.md) — verification and completion contracts.
 4. [Factory](04-factory.md) — knowledge, execution, convergence and learning.
