@@ -25,6 +25,10 @@ For architecture, intent, workflow, implementation and evidence reviews, apply t
 
 For `specs/`, follow the [workspace conventions](specs/README.md): descriptive level folders, numbered primary documents, README reading index, relative navigation and diagram subfolders. Preserve canonical SVG bytes, stable IDs and approval boundaries; validate links after structural refactors.
 
+## Specification grooming and review sequence
+
+Before creating, grooming, reviewing, relocating or consolidating specification artifacts, or selecting the next document, consult the authoritative [Master Document Inventory and Review Sequence](specs/README.md#master-document-inventory-and-review-sequence). Follow its dependency, review progression and maintenance guidance. Identify the current document, dependencies, review status and next applicable increment; capture upstream deltas and justify deviations. Respect applicable human review and approval boundaries and update the master inventory after an approved increment. Do not reconstruct a competing sequence from conversation history or local indexes.
+
 ## Documentation checkpoint
 
 Before drafting or revising Markdown, apply the strategy's [documentation standard](strategy/ai-sdlc/ai-sdlc-software-factory-strategy.md#documentation-standard-for-artifact-markdown).
