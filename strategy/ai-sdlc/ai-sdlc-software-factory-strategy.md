@@ -294,7 +294,7 @@ Every M-station owns an authoritative artifact contract. Agents may draft and ma
 
 This standard applies to every authoritative Markdown artifact, aggregate or atomic, across product, architecture, implementation, verification and learning. Its purpose is to make complex ideas easy to understand, review, verify and act upon without sacrificing accuracy or essential detail.
 
-**Principles.** Start from first principles; explain the whole before the parts; use Richard Feynman-inspired simplicity and Michael Clay Thompson-inspired language precision; choose the right visualization at the right level; connect unfamiliar ideas to familiar systems; disclose detail progressively; produce minimum sufficient documentation.
+**Principles.** Start from first principles; explain the whole before the parts; use Richard Feynman-inspired simplicity and Michael Clay Thompson-inspired language precision; choose the right visualization at the right level; connect unfamiliar ideas to familiar systems; disclose detail progressively; group related entities by function and sequence them logically; produce minimum sufficient documentation.
 
 **Structure and guidelines.** Organize each artifact into two complementary parts:
 
@@ -302,6 +302,16 @@ This standard applies to every authoritative Markdown artifact, aggregate or ato
 2. **Detailed drill-down.** Present complete definitions, specifications, examples and evidence in logical order. Use implementation-specific examples and compare-and-contrast tables where distinctions matter. Provide a table of contents, navigation and links to authoritative sources when complexity warrants them.
 
 Explain why, what and how in direct, familiar language; define specialized terms when introduced. The overview must faithfully represent the detail and may serve as the L1 review lens without a duplicate summary. High-risk, ambiguous or consequential decisions still require review of detailed evidence.
+
+**Functional grouping and logical sequencing.** Organize collections of related engineering entities within their existing authoritative documents to enable holistic understanding, efficient review and easier correlation across artifacts.
+
+- Group requirements, policies, rules, invariants, verification criteria and other applicable entities by functional area, using its stable ID and descriptive name.
+- Follow the canonical functional-area sequence consistently across related documents; within each group, prefer business process flow, logical dependency or execution order where meaningful, otherwise stable entity ID order.
+- Explicitly identify shared and cross-cutting entities; retain one authoritative definition and reference it from other applicable areas as needed.
+- For factory-oriented documentation, use the applicable factory functional area or engineering discipline.
+- Preserve canonical entity identities, definitions, authoritative locations and traceability regardless of presentation order.
+
+Use alternative grouping or sequencing when it better serves the intended review purpose; do not force artificial functional associations. This is a presentation convention, not a requirement to introduce new documents, registries or metadata schemas.
 
 **Visualization engineering.** Select the right view for the perspective, level of abstraction, audience and review intent. Prefer established patterns: business process landscapes and swimlanes for functional understanding; C4 context/container/component/code views for application understanding; concept maps, ontology and ERDs for information understanding; lifecycle/state/sequence and feedback-loop views for behavior; trace matrices, quality maps and dashboards for verification and evidence. Progressively elaborate the same subject without importing unnecessary lower-level detail; MVP review depth and C4 abstraction are related but not identical. Each visual must answer a meaningful question. Use the minimum sufficient complementary views and follow the authoritative [Reviewability Engineering standard](../reviewability-engineering/REVIEWABILITY-STANDARD.md) and [pattern catalog](../reviewability-engineering/review-patterns.yaml) for selection, naming, abstraction, fidelity and persistence.
 
@@ -316,8 +326,8 @@ Explain why, what and how in direct, familiar language; define specialized terms
 | Accuracy | Definitions, examples and technical statements checked against sources |
 | Consistency | Overview, detail and visuals agree; scope and abstraction match the intended view |
 | Completeness | Required scope covered; unresolved gaps explicit |
-| Traceability | Applicable IDs, source references and links valid |
-| Structural compliance | Applicable documentation and reviewability conventions satisfied |
+| Traceability | Applicable IDs, source references, links and functional-area associations valid; canonical identities preserved |
+| Structural compliance | Applicable documentation and reviewability conventions satisfied, including functional grouping and logical sequencing where appropriate |
 | Governance compliance | Invariants, evidence limits and approval boundaries preserved |
 
 **Evaluation rubric.** Assess applicable dimensions as Insufficient (material improvement needed), Adequate (meets intended review need), or Strong (effective with minimal unnecessary complexity). Record rationale and mark nonapplicable dimensions with reason.
@@ -330,7 +340,7 @@ Explain why, what and how in direct, familiar language; define specialized terms
 | Conciseness | Does each section add meaningful information? |
 | Visual effectiveness | Is the view appropriate to its perspective and depth, readable, consistent across views and free of unnecessary complexity? |
 | Examples and analogies | Do suitable examples and mental models connect concepts to familiar systems and practice? |
-| Reviewability | Can the reader make informed decisions with reasonable effort? |
+| Reviewability | Can the reader make informed decisions with reasonable effort, navigate related entities by function and follow a meaningful sequence? |
 
 Semantic contradictions, unauthorized visual changes and other mandatory correctness or integrity failures are verification blockers, not merely low rubric scores.
 
